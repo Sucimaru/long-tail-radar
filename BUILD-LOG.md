@@ -55,3 +55,6 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Fix: Vercel CLI 68.2.0 via npx, device-flow login by Suci (logged in as sucimaru), `vercel link --project long-tail-radar --scope sucimaru --yes`, then `vercel deploy --prod --yes`. Ready in 38s, production https://long-tail-radar.vercel.app (deployment long-tail-radar-fvoaa619l-sucimaru.vercel.app).
 - Verification live 22:52: /api/spikes fresh, 5 spikes from 6 checked, ZERO 429 errors. Top: MEME 27.9x, ANIME 8.2x, FIGHT 7.7x, USDCV 1.4x, ANTB 1.0x. Only skip: super-inu, too few volume points. /api/momentum fresh: 750 scanned, 606 long tail, 50+50 rows.
 - Note: CLI suggests `vercel git connect` for auto-deploy on push. Not run yet; every future deploy currently needs a manual `vercel deploy --prod` from this VM.
+
+## 2 Dec 23:04 WITA, auto-deploy CONFIRMED working
+- `vercel git connect` run 22:54 (CLI said Connected). Test: footer changed to mention Analyst hackathon access, pushed 22:59:53 (65d23d6). Live homepage now shows the new footer, verified 23:04. Pushes to main now auto-deploy. (Note: the first poll looked like a failure only because the page subtitle still contains the old phrase "free public CoinGecko API"; the footer itself had already updated.)
