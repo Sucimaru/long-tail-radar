@@ -184,7 +184,7 @@ export default function Home() {
 
       <footer>
         Built for the Long Tail hackathon (CoinGecko API x Superteam), Analytics track.
-        All data from the free public CoinGecko API. No paid or Enterprise data is used.
+        All data from the CoinGecko API (Analyst hackathon access). No paid or Enterprise data is used.
       </footer>
     </main>
   );
