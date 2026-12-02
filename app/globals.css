@@ -1,0 +1,30 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0e14; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: #58a6ff; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
+header { margin-bottom: 8px; }
+h1 { font-size: 34px; letter-spacing: -0.5px; }
+h1 span { color: #3fb950; }
+.sub { color: #8b949e; margin-top: 6px; line-height: 1.5; max-width: 720px; }
+.meta { color: #8b949e; font-size: 13px; margin: 14px 0 22px; display: flex; gap: 18px; flex-wrap: wrap; }
+.meta b { color: #e6edf3; }
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.tabs button.on { background: #1f6feb; border-color: #1f6feb; }
+.card { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; margin-bottom: 28px; }
+.card h2 { font-size: 17px; padding: 14px 16px; border-bottom: 1px solid #30363d; }
+.card h2 small { color: #8b949e; font-weight: 400; margin-left: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid #21262d; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: #8b949e; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+tr:last-child td { border-bottom: none; }
+td.name { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+td.name img { width: 22px; height: 22px; border-radius: 50%; }
+td.name small { color: #8b949e; font-weight: 400; }
+.up { color: #3fb950; } .down { color: #f85149; }
+.badge { display: inline-block; background: #da3633; color: #fff; font-size: 11px; font-weight: 700; border-radius: 20px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+.note { color: #8b949e; font-size: 13px; padding: 14px 16px; line-height: 1.5; }
+.loading, .error { padding: 26px 16px; color: #8b949e; }
+.error { color: #f85149; }
+footer { color: #8b949e; font-size: 13px; line-height: 1.6; border-top: 1px solid #21262d; padding-top: 18px; }
