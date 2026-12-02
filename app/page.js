@@ -179,7 +179,7 @@ export default function Home() {
             </tbody>
           </table>
         )}
-        {spikes ? <p className="note">Updated {fmtTime(spikes.fetchedAt)} · spike = 24h volume divided by the 30-day average daily volume.</p> : null}
+        {spikes ? <p className="note">Updated {fmtTime(spikes.fetchedAt)} · spike = 24h volume divided by the 30-day average daily volume. Checked {spikes.checked} candidates, {spikes.skipped} skipped (CoinGecko rate limit).</p> : null}
       </div>
 
       <footer>
