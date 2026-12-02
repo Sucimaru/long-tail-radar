@@ -21,7 +21,18 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - `npm run build` sukses. Tes server lokal: /api/momentum 200, /api/spikes 200,
   halaman utama 200 dengan title Long Tail Radar.
 - Repo GitHub publik: https://github.com/Sucimaru/long-tail-radar
-- Deploy Vercel: (diisi setelah deploy)
+- Deploy Vercel: https://long-tail-radar-sucimaru.vercel.app (production, READY,
+  halaman 200, /api/momentum live: 750 coin di-scan, 606 long tail, 50 movers).
+  Vercel Authentication (ssoProtection) awalnya aktif secara default dan
+  memblokir akses publik (302); dimatikan lewat PATCH /v9/projects, lalu
+  deploy bisa dibuka publik tanpa login.
+- Spike detector: terverifikasi jalan LOKAL (MEME 26,4x, VANA 9,0x), tapi dari
+  IP egress Vercel yang dipakai bersama, semua call /coins/{id}/market_chart
+  kena HTTP 429 CoinGecko (terbukti dari field errors di response live: 6/6
+  coin 429). Mitigasi yang sudah diterapkan: retry 1x per coin, kandidat 6,
+  jeda 2 detik, cache spike 30 menit, UI menampilkan jumlah skipped dengan
+  jujur. Perbaikan permanen: API key CoinGecko Analyst gratis lewat form
+  hackathon, harus diisi Suci sebelum 12 Des (bukan bagian fase 1 ini).
 
 ## Belum (sisa fase)
 
