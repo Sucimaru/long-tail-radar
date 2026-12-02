@@ -43,3 +43,9 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Demo video, pitch deck, draf postingan X (butuh Suci).
 - Form Analyst gratis CoinGecko sebelum 12 Des (butuh Suci).
 - Submit ke Superteam Earn sebelum 16 Des 07:59 WITA (butuh Suci).
+
+## 22:27 - Key Analyst dipasang di kode, env var Vercel butuh Suci
+- Email key sampai 22:13 WITA (Brian from Coingecko, "Your Coingecko API key for the Long Tail hackathon"). Babu baca emailnya, key TIDAK ditulis di mana pun kecuali env var Vercel.
+- Kode diupdate (commit 8c48e0f, sudah push ke main): lib/coingecko.js sekarang pakai Pro API https://pro-api.coingecko.com/api/v3 + header x-cg-pro-api-key kalau COINGECKO_API_KEY ter-set, fallback ke public API kalau tidak ada. Vercel auto-deploy dari push sudah jalan.
+- BLOKIR: set env var via konektor Vercel gagal 2x, 403 forbidden scope tim "sucimaru" (team_uUzoFiDBIefZJprVN2ifTAmV). Tool authorize_team_access yang disarankan tidak ada di server MCP ini. Retry dengan teamId eksplisit tetap 403. Jadi env var harus diisi Suci sendiri dari dashboard Vercel, lalu redeploy, lalu Babu verifikasi spike detector live.
+- Cron cek key besok 08:00 DIHAPUS karena tugasnya sudah dikerjakan langsung malam ini; sisanya tinggal langkah Suci di dashboard.
