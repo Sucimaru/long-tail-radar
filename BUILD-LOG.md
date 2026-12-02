@@ -49,3 +49,9 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Kode diupdate (commit 8c48e0f, sudah push ke main): lib/coingecko.js sekarang pakai Pro API https://pro-api.coingecko.com/api/v3 + header x-cg-pro-api-key kalau COINGECKO_API_KEY ter-set, fallback ke public API kalau tidak ada. Vercel auto-deploy dari push sudah jalan.
 - BLOKIR: set env var via konektor Vercel gagal 2x, 403 forbidden scope tim "sucimaru" (team_uUzoFiDBIefZJprVN2ifTAmV). Tool authorize_team_access yang disarankan tidak ada di server MCP ini. Retry dengan teamId eksplisit tetap 403. Jadi env var harus diisi Suci sendiri dari dashboard Vercel, lalu redeploy, lalu Babu verifikasi spike detector live.
 - Cron cek key besok 08:00 DIHAPUS karena tugasnya sudah dikerjakan langsung malam ini; sisanya tinggal langkah Suci di dashboard.
+
+## 2 Dec 22:52 WITA, deploy via CLI, key VERIFIED working
+- Root cause found: the repo was never git-connected to Vercel, so pushes never triggered deploys. Live site was still the 22:06 phase 1 code (no Pro API support). The Vercel MCP connector is fully blocked for team sucimaru (403 on env read/write, list deployments, create deployment); authorize_team_access does not exist in that MCP server.
+- Fix: Vercel CLI 68.2.0 via npx, device-flow login by Suci (logged in as sucimaru), `vercel link --project long-tail-radar --scope sucimaru --yes`, then `vercel deploy --prod --yes`. Ready in 38s, production https://long-tail-radar.vercel.app (deployment long-tail-radar-fvoaa619l-sucimaru.vercel.app).
+- Verification live 22:52: /api/spikes fresh, 5 spikes from 6 checked, ZERO 429 errors. Top: MEME 27.9x, ANIME 8.2x, FIGHT 7.7x, USDCV 1.4x, ANTB 1.0x. Only skip: super-inu, too few volume points. /api/momentum fresh: 750 scanned, 606 long tail, 50+50 rows.
+- Note: CLI suggests `vercel git connect` for auto-deploy on push. Not run yet; every future deploy currently needs a manual `vercel deploy --prod` from this VM.
