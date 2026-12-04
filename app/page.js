@@ -53,6 +53,10 @@ export default function Home() {
   const [listings, setListings] = useState(null);
   const [listingsErr, setListingsErr] = useState("");
   const [listingsLoading, setListingsLoading] = useState(true);
+  const [tok, setTok] = useState(null);
+  const [tokErr, setTokErr] = useState("");
+  const [tokLoading, setTokLoading] = useState(true);
+  const [tokTab, setTokTab] = useState("stocks");
 
   useEffect(() => {
     let alive = true;
@@ -89,6 +93,19 @@ export default function Home() {
         if (!alive) return;
         setListingsLoading(false);
         setListingsErr(String(e));
+      });
+    fetch("/api/tokenized")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!alive) return;
+        setTokLoading(false);
+        if (d.error) setTokErr(d.error);
+        else setTok(d);
+      })
+      .catch((e) => {
+        if (!alive) return;
+        setTokLoading(false);
+        setTokErr(String(e));
       });
     return () => {
       alive = false;
@@ -229,6 +246,75 @@ export default function Home() {
             {listings ? (
               <p className="note">
                 Updated {fmtTime(listings.fetchedAt)} · new listings are the latest coins added to CoinGecko; trending is the top searched coins right now. Data refreshes every 10 minutes.
+              </p>
+            ) : null}
+          </>
+        )}
+      </div>
+
+      <div className="card">
+        <h2>
+          Tokenized stocks &amp; RWA watch <small>top 25 by market cap in each CoinGecko category</small>
+        </h2>
+        <div className="tabs" style={{ padding: "12px 16px 0" }}>
+          <button className={tokTab === "stocks" ? "on" : ""} onClick={() => setTokTab("stocks")}>
+            Tokenized stocks
+          </button>
+          <button className={tokTab === "rwa" ? "on" : ""} onClick={() => setTokTab("rwa")}>
+            Real world assets
+          </button>
+        </div>
+        {tokLoading ? (
+          <p className="loading">Loading tokenized stocks and RWA data…</p>
+        ) : tokErr ? (
+          <p className="error">Could not load tokenized data: {tokErr}. Try again in a minute.</p>
+        ) : (
+          <>
+            <p className="note">
+              {tokTab === "stocks" ? (
+                <>
+                  Top 25 tokenized stocks · combined market cap <b style={{ color: "#e6edf3" }}>{fmtCompact(tok.stocksTotalMcap)}</b>
+                </>
+              ) : (
+                <>
+                  Top 25 real world assets · combined market cap <b style={{ color: "#e6edf3" }}>{fmtCompact(tok.rwaTotalMcap)}</b>
+                </>
+              )}
+            </p>
+            {((tokTab === "stocks" ? tok.stocks : tok.rwa) || []).length > 0 ? (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Price</th>
+                    <th>Market cap</th>
+                    <th>Volume 24h</th>
+                    <th>24h</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(tokTab === "stocks" ? tok.stocks : tok.rwa).map((c) => (
+                    <tr key={c.id}>
+                      <td className="name">
+                        {c.image ? <img src={c.image} alt="" /> : null}
+                        <span>
+                          {c.name} <small>{c.symbol}</small>
+                        </span>
+                      </td>
+                      <td>{fmtUsd(c.price)}</td>
+                      <td>{fmtCompact(c.marketCap)}</td>
+                      <td>{fmtCompact(c.volume24h)}</td>
+                      <td className={c.change24h > 0 ? "up" : c.change24h < 0 ? "down" : ""}>{fmtPct(c.change24h)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="note">No {tokTab === "stocks" ? "tokenized stocks" : "RWA"} returned right now.</p>
+            )}
+            {tok ? (
+              <p className="note">
+                Updated {fmtTime(tok.fetchedAt)} · tokenized stocks and RWA are the two CoinGecko categories where off-chain value meets on-chain tokens. Data refreshes every 10 minutes.
               </p>
             ) : null}
           </>
