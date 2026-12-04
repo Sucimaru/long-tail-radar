@@ -119,6 +119,34 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Commit b41b70c, push ke main (auto-deploy Vercel aktif); verifikasi live
   menyusul di bawah.
 
+## Fase 2, potongan 6: Naskah demo video + draf X (4 Des 2026)
+- DEMO-VIDEO-SCRIPT.md: storyboard 6 scene, 60-90 detik, narasi lengkap,
+  plus checklist rekaman untuk Suci (rekam layar sendiri, pakai situs live,
+  tutup tab/notifikasi lain, landscape bila dari HP, 1080p, di bawah
+  2 menit). Video generation tidak tersedia, jadi rekaman manual oleh Suci.
+- X-POST-DRAFT.md: 2 draf postingan, keduanya di bawah 280 karakter
+  (draf 1: 264 karakter, draf 2: 258 karakter; hitungan mentah, X sendiri
+  menghitung link sebagai 23 karakter jadi masih ada ruang). Draf 1 versi
+  pertama 307 karakter, diperpendek dan dihitung ulang sebelum commit.
+  Tidak ada em dash di kedua file. Posting dari akun X Suci sendiri, dan
+  URL postingan nanti dibutuhkan untuk submit Superteam Earn.
+- Commit e413c27, push ke main.
+
+## Regresi live akhir 4 Des ~09:10 WITA (commit e413c27)
+- Homepage 200, /api/momentum 200 (scanned 750, long tail 613),
+  /api/spikes 200, /api/listings 200, /api/tokenized 200,
+  /api/token/bitcoin 200, /token/bitcoin 200. Semua endpoint dan halaman
+  live jalan.
+
+## Status akhir bagian VM, 4 Des ~09:10 WITA
+- Semua bagian yang bisa dikerjakan dari VM SELESAI: fase 1, listings,
+  tokenized stocks dan RWA watch, deep dive per token, poles UI, pitch
+  deck (md + pdf), naskah demo video, draf X.
+- TIDAK disubmit ke Superteam Earn. Masih butuh Suci: (1) alamat wallet
+  Solana untuk hadiah, (2) rekam demo video dari layar mengikuti
+  DEMO-VIDEO-SCRIPT.md, (3) posting draf X dari akunnya dan salin URL
+  postingan untuk submit. Deadline submit 16 Des 2026 07:59 WITA.
+
 ## Fase 2, potongan 5: Pitch deck (4 Des 2026)
 - PITCH-DECK.md (8 slide) + PITCH-DECK.pdf di repo. Isi: masalah, solusi
   (4 section + deep dive), cara kerja dan metodologi, angka live yang
