@@ -106,6 +106,24 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Commit 94c1ba9, push ke main (auto-deploy Vercel aktif); verifikasi live
   menyusul di bawah.
 
+## Fase 2, potongan 4: Poles UI (4 Des 2026)
+- Nav section di header (Momentum, New listings, Tokenized & RWA, Spikes)
+  dengan anchor ke id tiap card; tombol "Refresh data" yang memuat ulang
+  keempat endpoint tanpa reload halaman (useEffect bergantung pada
+  refreshKey); card "How it works" yang menjelaskan metodologi radar dan
+  kejujuran soal rate limit; tabel bisa di-scroll horizontal di layar
+  kecil (lebar di bawah 640px); footer sekarang link ke repo GitHub.
+- Verifikasi lokal 4 Des: npm run build sukses; homepage 200 dan ada teks
+  "How it works", "Refresh data", anchor #momentum, id tokenized, link
+  repo; /api/momentum tetap jalan (scanned 750, long tail 613).
+- Commit b41b70c, push ke main (auto-deploy Vercel aktif); verifikasi live
+  menyusul di bawah.
+
+## Verifikasi live potongan 4, 4 Des ~09:07 WITA (commit b41b70c)
+- Homepage live 200 dan ada teks "How it works", "Refresh data",
+  anchor #tokenized.
+- /api/momentum live tetap jalan: scanned 750, long tail 613.
+
 ## Verifikasi live potongan 3, 4 Des ~09:02 WITA (commit 94c1ba9)
 - /api/token/bitcoin live 200: Bitcoin, price 52959, rank 1, chart 31
   titik, errors kosong.
