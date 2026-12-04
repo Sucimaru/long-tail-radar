@@ -86,6 +86,32 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
   fetchedAt 2026-12-04T00:53:07Z. Top stocks NVDAB, NVDAX, CRCLB;
   top RWA FIGR_HELOC, LINK, XLM.
 
+## Fase 2, potongan 3: Deep dive per token (4 Des 2026)
+- API route baru /api/token/[id] + fungsi getTokenDetail() di
+  lib/coingecko.js, mengikuti pola sebelumnya (cache server side 10 menit
+  per id, chart gagal tidak mematikan detail). Sumber: /coins/{id} (market
+  data, deskripsi, links) + /coins/{id}/market_chart 30 hari daily
+  (downsample maks 60 titik). Validasi id slug ketat, id tidak valid
+  dijawab HTTP 400.
+- Halaman /token/[id]: header token + grid statistik (market cap, volume
+  24h, 7d, 30d, ATH dan jarak dari ATH, ATL), grafik harga SVG 30 hari
+  (tanpa dependensi), deskripsi, links (website resmi + halaman CoinGecko).
+- Nama coin di semua tabel homepage (momentum, spike, listings, tokenized)
+  sekarang link ke halaman deep dive-nya. CSS baru: grid .stats + link
+  nama coin.
+- Verifikasi lokal 4 Des: npm run build sukses; /api/token/bitcoin 200
+  (Bitcoin, rank 1, chart 31 titik, deskripsi 900 karakter, errors kosong),
+  /api/token/chainlink 200 (chart 31 titik), id tidak valid HTTP 400,
+  /token/bitcoin 200, link /token/ ada di bundle homepage.
+- Commit 94c1ba9, push ke main (auto-deploy Vercel aktif); verifikasi live
+  menyusul di bawah.
+
+## Verifikasi live potongan 3, 4 Des ~09:02 WITA (commit 94c1ba9)
+- /api/token/bitcoin live 200: Bitcoin, price 52959, rank 1, chart 31
+  titik, errors kosong.
+- Halaman /token/bitcoin live 200. Id tidak valid live HTTP 400
+  "Invalid token id".
+
 ## Verifikasi live 4 Des 08:45 WITA (commit c38ceff)
 - Homepage https://long-tail-radar-sucimaru.vercel.app 200 dan ada teks "New listings".
 - /api/listings 200: fresh 20 coin, freshSource list-new, trending 7 coin,
