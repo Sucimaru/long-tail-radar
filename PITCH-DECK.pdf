@@ -1,0 +1,203 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 559 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (Long Tail Radar) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (Live radar for Solana's long tail.) Tj ET
+BT /F1 13 Tf 64 687 Td (CoinGecko API x Superteam, Analytics track.) Tj ET
+BT /F1 13 Tf 64 657 Td (Live: long-tail-radar-sucimaru.vercel.app) Tj ET
+BT /F1 13 Tf 64 627 Td (Repo: github.com/Sucimaru/long-tail-radar) Tj ET
+BT /F1 13 Tf 64 597 Td (Built by Sucimaru. December 2026.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 1 / 8) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 657 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (1. The problem) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (The long tail is where the action is, and where the noise is.) Tj ET
+BT /F1 13 Tf 64 697 Td (Thousands of small-cap tokens move every day, but most dashboards) Tj ET
+BT /F1 13 Tf 64 677 Td (only show the top 100. A trader or researcher has no fast way to) Tj ET
+BT /F1 13 Tf 64 657 Td (answer one simple question: which small tokens have real momentum) Tj ET
+BT /F1 13 Tf 64 637 Td (right now, and which are just noise?) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 2 / 8) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1163 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (2. The solution) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (Long Tail Radar ranks the long tail by real momentum, not hype. One) Tj ET
+BT /F1 13 Tf 64 697 Td (live dashboard, four sections:) Tj ET
+BT /F2 13 Tf 64 667 Td (Momentum board: tokens under $50M market cap, ranked by 24h move) Tj ET
+BT /F2 13 Tf 64 647 Td (and by volume relative to market cap.) Tj ET
+BT /F2 13 Tf 64 617 Td (Volume spike detector: 24h volume compared to the 30-day average) Tj ET
+BT /F2 13 Tf 64 597 Td (daily volume, so a spike means something changed.) Tj ET
+BT /F2 13 Tf 64 567 Td (New listings: the latest coins added to CoinGecko, plus what is) Tj ET
+BT /F2 13 Tf 64 547 Td (trending right now.) Tj ET
+BT /F2 13 Tf 64 517 Td (Tokenized stocks and RWA watch: the two CoinGecko categories) Tj ET
+BT /F2 13 Tf 64 497 Td (where off-chain value meets on-chain tokens.) Tj ET
+BT /F2 13 Tf 64 467 Td (Deep dive per token: click any token for its stats and a 30-day) Tj ET
+BT /F2 13 Tf 64 447 Td (price chart.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 3 / 8) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 1393 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (3. How it works) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (Data flow: CoinGecko API, then a server-side cache, then the) Tj ET
+BT /F1 13 Tf 64 697 Td (dashboard.) Tj ET
+BT /F1 13 Tf 64 667 Td (1. Scan coins ranked 251 to 1000 by market cap \(750 coins\).) Tj ET
+BT /F1 13 Tf 64 637 Td (2. Keep only the long tail: market cap under $50M.) Tj ET
+BT /F1 13 Tf 64 607 Td (3. Momentum board: sort by 24h change, and by volume divided by) Tj ET
+BT /F1 13 Tf 64 587 Td (market cap.) Tj ET
+BT /F1 13 Tf 64 557 Td (4. Spike detector: spike equals 24h volume divided by the 30-day) Tj ET
+BT /F1 13 Tf 64 537 Td (average daily volume.) Tj ET
+BT /F1 13 Tf 64 507 Td (5. New listings: the latest coins added to CoinGecko, with a baseline) Tj ET
+BT /F1 13 Tf 64 487 Td (diff as a fallback.) Tj ET
+BT /F1 13 Tf 64 457 Td (6. Tokenized watch: top 25 by market cap in the tokenized-stock and) Tj ET
+BT /F1 13 Tf 64 437 Td (real-world-assets categories.) Tj ET
+BT /F1 13 Tf 64 407 Td (The CoinGecko free tier is rate limited, so every response is cached) Tj ET
+BT /F1 13 Tf 64 387 Td (server side and the page says so honestly when a source is rate) Tj ET
+BT /F1 13 Tf 64 367 Td (limited, instead of showing stale numbers as fresh.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 4 / 8) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 1144 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (4. Live numbers \(verified 2 to 4) Tj ET
+BT /F2 26 Tf 64 743 Td (Dec 2026\)) Tj ET
+0.12 0.44 0.93 RG 2 w 64 717 m 531 717 l S
+BT /F2 13 Tf 64 683 Td (Momentum scan: 750 coins scanned, 606 to 613 in the long tail) Tj ET
+BT /F2 13 Tf 64 663 Td (under $50M.) Tj ET
+BT /F2 13 Tf 64 633 Td (Spike detector: 5 spikes from 6 candidates, zero rate-limit) Tj ET
+BT /F2 13 Tf 64 613 Td (errors with Analyst access. Top: MEME 27.9x, ANIME 8.2x, FIGHT) Tj ET
+BT /F2 13 Tf 64 593 Td (7.7x average volume \(2 Dec\).) Tj ET
+BT /F2 13 Tf 64 563 Td (New listings: 20 fresh coins plus 7 trending \(4 Dec\).) Tj ET
+BT /F2 13 Tf 64 533 Td (Tokenized stocks: top 25 combined market cap $1.63B \(top: NVIDIA) Tj ET
+BT /F2 13 Tf 64 513 Td (bStocks, NVIDIA xStock, Circle bStocks\).) Tj ET
+BT /F2 13 Tf 64 483 Td (RWA: top 25 combined $61.8B \(top: Figure Heloc, Chainlink,) Tj ET
+BT /F2 13 Tf 64 463 Td (Stellar\) \(4 Dec\).) Tj ET
+BT /F2 13 Tf 64 433 Td (Deep dive: any token, 30-day chart, stats, description, links.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 5 / 8) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 656 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (5. Why the CoinGecko API) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (One source of truth for prices, volumes, listings, and categories.) Tj ET
+BT /F1 13 Tf 64 697 Td (The Analyst plan from the hackathon unlocks the Pro API, which is) Tj ET
+BT /F1 13 Tf 64 677 Td (what makes the 30-day volume history reliable in production.) Tj ET
+BT /F1 13 Tf 64 657 Td (Everything is read-only: the app never moves funds and never asks for) Tj ET
+BT /F1 13 Tf 64 637 Td (a wallet connection.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 6 / 8) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 858 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (6. What is next) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F2 13 Tf 64 717 Td (Refresh the new-listings baseline regularly so the fresh list) Tj ET
+BT /F2 13 Tf 64 697 Td (stays accurate.) Tj ET
+BT /F2 13 Tf 64 667 Td (Watchlists and alerts: follow a token and get told when it) Tj ET
+BT /F2 13 Tf 64 647 Td (spikes.) Tj ET
+BT /F2 13 Tf 64 617 Td (More Solana-native context: which long-tail tokens are actually) Tj ET
+BT /F2 13 Tf 64 597 Td (on Solana, and how their on-chain activity lines up with the) Tj ET
+BT /F2 13 Tf 64 577 Td (price move.) Tj ET
+BT /F2 13 Tf 64 547 Td (Keep the methodology honest: every number shows when it was) Tj ET
+BT /F2 13 Tf 64 527 Td (fetched and what was skipped.) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 7 / 8) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 508 >>
+stream
+BT /F2 26 Tf 31 111 235 rg 0 0 0 rg
+BT /F2 26 Tf 64 777 Td (7. Team) Tj ET
+0.12 0.44 0.93 RG 2 w 64 751 m 531 751 l S
+BT /F1 13 Tf 64 717 Td (Built by Sucimaru for the Long Tail hackathon \(CoinGecko API x) Tj ET
+BT /F1 13 Tf 64 697 Td (Superteam\), Analytics track.) Tj ET
+BT /F1 13 Tf 64 667 Td (Live demo: long-tail-radar-sucimaru.vercel.app) Tj ET
+BT /F1 13 Tf 64 637 Td (Source: github.com/Sucimaru/long-tail-radar) Tj ET
+BT /F1 10 Tf 64 50 Td (Long Tail Radar - CoinGecko API x Superteam - 8 / 8) Tj ET
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000162 00000 n 
+0000000232 00000 n 
+0000000307 00000 n 
+0000000449 00000 n 
+0000001059 00000 n 
+0000001201 00000 n 
+0000001909 00000 n 
+0000002052 00000 n 
+0000003268 00000 n 
+0000003412 00000 n 
+0000004858 00000 n 
+0000005002 00000 n 
+0000006199 00000 n 
+0000006343 00000 n 
+0000007051 00000 n 
+0000007195 00000 n 
+0000008105 00000 n 
+0000008249 00000 n 
+trailer << /Size 21 /Root 1 0 R >>
+startxref
+8809
+%%EOF
