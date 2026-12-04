@@ -59,9 +59,17 @@ export default function Home() {
   const [tokErr, setTokErr] = useState("");
   const [tokLoading, setTokLoading] = useState(true);
   const [tokTab, setTokTab] = useState("stocks");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     let alive = true;
+    setSpikeLoading(true);
+    setListingsLoading(true);
+    setTokLoading(true);
+    setMomErr("");
+    setSpikeErr("");
+    setListingsErr("");
+    setTokErr("");
     fetch("/api/momentum")
       .then((r) => r.json())
       .then((d) => {
@@ -112,7 +120,7 @@ export default function Home() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [refreshKey]);
 
   const rows = mom ? (tab === "movers" ? mom.topMovers : mom.topVolume) : [];
 
@@ -126,7 +134,32 @@ export default function Home() {
           Live radar for the long tail: small-cap tokens under $50M market cap,
           ranked by real momentum, not hype. Data: free public CoinGecko API.
         </p>
+        <nav className="nav">
+          <a href="#momentum">Momentum</a>
+          <a href="#listings">New listings</a>
+          <a href="#tokenized">Tokenized &amp; RWA</a>
+          <a href="#spikes">Spikes</a>
+          <button className="refresh" onClick={() => setRefreshKey((k) => k + 1)}>
+            Refresh data
+          </button>
+        </nav>
       </header>
+
+      <div className="card">
+        <h2>How it works</h2>
+        <p className="note" style={{ color: "#e6edf3" }}>
+          The radar scans coins ranked 251-1000 and keeps only the long tail
+          under $50M market cap. The momentum board ranks them by 24h price
+          move and by volume relative to market cap. The spike detector
+          compares 24h volume against the 30-day average daily volume. New
+          listings shows the latest coins added to CoinGecko, and the
+          tokenized watch tracks tokenized stocks and real world assets. Click
+          any token name for a deep dive with its 30-day price chart. Data is
+          cached server side for a few minutes because the CoinGecko free tier
+          is rate limited; when a source is rate limited the page says so
+          instead of showing stale numbers as fresh.
+        </p>
+      </div>
 
       <div className="meta">
         {mom ? (
@@ -144,7 +177,7 @@ export default function Home() {
         )}
       </div>
 
-      <div className="card">
+      <div className="card" id="momentum">
         <h2>
           Momentum board <small>tokens under $50M market cap</small>
         </h2>
@@ -181,7 +214,7 @@ export default function Home() {
         )}
       </div>
 
-      <div className="card">
+      <div className="card" id="listings">
         <h2>
           New listings <small>recently added on CoinGecko, plus trending now</small>
         </h2>
@@ -258,7 +291,7 @@ export default function Home() {
         )}
       </div>
 
-      <div className="card">
+      <div className="card" id="tokenized">
         <h2>
           Tokenized stocks &amp; RWA watch <small>top 25 by market cap in each CoinGecko category</small>
         </h2>
@@ -329,7 +362,7 @@ export default function Home() {
         )}
       </div>
 
-      <div className="card">
+      <div className="card" id="spikes">
         <h2>
           Volume spike detector <small>24h volume vs 30-day average</small>
         </h2>
@@ -368,6 +401,8 @@ export default function Home() {
       <footer>
         Built for the Long Tail hackathon (CoinGecko API x Superteam), Analytics track.
         All data from the CoinGecko API (Analyst hackathon access). No paid or Enterprise data is used.
+        <br />
+        Open source: <a href="https://github.com/Sucimaru/long-tail-radar">github.com/Sucimaru/long-tail-radar</a>
       </footer>
     </main>
   );
