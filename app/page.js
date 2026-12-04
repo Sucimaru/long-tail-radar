@@ -50,6 +50,9 @@ export default function Home() {
   const [spikes, setSpikes] = useState(null);
   const [spikeErr, setSpikeErr] = useState("");
   const [spikeLoading, setSpikeLoading] = useState(true);
+  const [listings, setListings] = useState(null);
+  const [listingsErr, setListingsErr] = useState("");
+  const [listingsLoading, setListingsLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -73,6 +76,19 @@ export default function Home() {
         if (!alive) return;
         setSpikeLoading(false);
         setSpikeErr(String(e));
+      });
+    fetch("/api/listings")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!alive) return;
+        setListingsLoading(false);
+        if (d.error) setListingsErr(d.error);
+        else setListings(d);
+      })
+      .catch((e) => {
+        if (!alive) return;
+        setListingsLoading(false);
+        setListingsErr(String(e));
       });
     return () => {
       alive = false;
@@ -143,6 +159,79 @@ export default function Home() {
               ))}
             </tbody>
           </table>
+        )}
+      </div>
+
+      <div className="card">
+        <h2>
+          New listings <small>recently added on CoinGecko, plus trending now</small>
+        </h2>
+        {listingsLoading ? (
+          <p className="loading">Checking for newly listed coins…</p>
+        ) : listingsErr ? (
+          <p className="error">Could not load new listings: {listingsErr}. Try again in a minute.</p>
+        ) : (
+          <>
+            {listings && listings.fresh.length > 0 ? (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {listings.fresh.map((c) => (
+                    <tr key={c.id}>
+                      <td className="name">
+                        <span>
+                          {c.name} <small>{c.symbol}</small>
+                        </span>
+                      </td>
+                      <td>New on CoinGecko</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="note">No newly listed coins returned right now.</p>
+            )}
+            {listings && listings.trending.length > 0 ? (
+              <>
+                <p className="note" style={{ borderTop: "1px solid #30363d" }}>
+                  <b style={{ color: "#e6edf3" }}>Trending now</b> · top searched coins on CoinGecko
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Market cap rank</th>
+                      <th>Trend score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {listings.trending.map((c) => (
+                      <tr key={c.id}>
+                        <td className="name">
+                          {c.image ? <img src={c.image} alt="" /> : null}
+                          <span>
+                            {c.name} <small>{c.symbol}</small>
+                          </span>
+                        </td>
+                        <td>{c.marketCapRank != null ? "#" + c.marketCapRank : "-"}</td>
+                        <td>{c.score != null ? c.score : "-"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            ) : null}
+            {listings ? (
+              <p className="note">
+                Updated {fmtTime(listings.fetchedAt)} · new listings are the latest coins added to CoinGecko; trending is the top searched coins right now. Data refreshes every 10 minutes.
+              </p>
+            ) : null}
+          </>
         )}
       </div>
 

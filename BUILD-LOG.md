@@ -34,6 +34,27 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
   jujur. Perbaikan permanen: API key CoinGecko Analyst gratis lewat form
   hackathon, harus diisi Suci sebelum 12 Des (bukan bagian fase 1 ini).
 
+## Fase 2, potongan 1: New listings feed (4 Des 2026, dikerjakan pelan-pelan)
+
+- API route baru /api/listings + fungsi getNewListings() di lib/coingecko.js,
+  mengikuti pola fase 1 (cache server side 10 menit, jeda antar call 1,1 detik,
+  satu sumber gagal tidak mematikan yang lain).
+- Sumber: /coins/list/new (coba dulu) + /search/trending (7 coin teratas).
+  Temuan jujur saat tes lokal 4 Des: /coins/list/new adalah endpoint khusus
+  PRO dan 401 dengan key Analyst hackathon (public API mengonfirmasi
+  error 10005 "limited to PRO API subscribers"). Jadi fallback yang dipakai:
+  diff /coins/list lengkap (21.083 coin) terhadap baseline id yang di-commit
+  4 Des di lib/coins-baseline.json (373 KB) — coin yang tidak ada di baseline
+  berarti terdaftar setelah 4 Des. Baseline akan menua dengan benar: daftar
+  fresh terisi sendiri seiring coin baru masuk dalam beberapa hari ke depan.
+- Section "New Listings" di halaman utama: tabel coin baru + tabel trending
+  (rank market cap, trend score), lengkap dengan loading/error state.
+- Verifikasi lokal 4 Des: npm run build sukses; homepage 200 dan ada teks
+  "New listings"; /api/listings 200, trending 7 coin (ZEC, ALGO, BTC, STRK,
+  EVAA, QRL, ETH), fresh 0 (benar: baseline baru dibuat menit sebelumnya),
+  freshSource list-diff, errors.listNew tercatat.
+- Push ke main (auto-deploy Vercel aktif); verifikasi live menyusul di bawah.
+
 ## Belum (sisa fase)
 
 - New listings feed (endpoint /coins/list dan /search/trending).
