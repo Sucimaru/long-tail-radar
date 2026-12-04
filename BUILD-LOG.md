@@ -55,6 +55,16 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
   freshSource list-diff, errors.listNew tercatat.
 - Push ke main (auto-deploy Vercel aktif); verifikasi live menyusul di bawah.
 
+## Verifikasi live 4 Des 08:45 WITA (commit c38ceff)
+- Homepage https://long-tail-radar-sucimaru.vercel.app 200 dan ada teks "New listings".
+- /api/listings 200: fresh 20 coin, freshSource list-new, trending 7 coin,
+  errors kosong. Contoh fresh: VerityAI, OSHI, xmas inu, Lendr, WEIRDCORE,
+  Jellykit, LiquidManzana, ARMY, Z.AI (bStocks Tokenized Stock).
+- Catatan jujur: live /coins/list/new ternyata JALAN, padahal tes lokal
+  401. Kemungkinan penyebab: key di env Vercel (dipasang Suci 2 Des) berbeda
+  dari .env.local di VM, atau gating CoinGecko tidak konsisten. Fallback
+  list-diff tetap dipertahankan sebagai pengaman.
+
 ## Belum (sisa fase)
 
 - New listings feed (endpoint /coins/list dan /search/trending).
