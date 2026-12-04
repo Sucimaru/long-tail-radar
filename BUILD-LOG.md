@@ -119,6 +119,20 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
 - Commit b41b70c, push ke main (auto-deploy Vercel aktif); verifikasi live
   menyusul di bawah.
 
+## Fase 2, potongan 5: Pitch deck (4 Des 2026)
+- PITCH-DECK.md (8 slide) + PITCH-DECK.pdf di repo. Isi: masalah, solusi
+  (4 section + deep dive), cara kerja dan metodologi, angka live yang
+  sudah terverifikasi (750 scan, 606-613 long tail, 5 spike dari 6, MEME
+  27.9x, listings 20 fresh, tokenized $1.63B, RWA $61.8B), alasan pakai
+  CoinGecko API, rencana lanjut, tim dan link.
+- PDF dibuat dengan generator Python murni (tanpa dependensi), 8 halaman
+  A4, satu slide per halaman. Percobaan pertama lewat LibreOffice hanya
+  menghasilkan 3 halaman (page-break CSS diabaikan), jadi diganti dengan
+  generator ini; teks PDF diverifikasi lewat pdftotext (halaman 1 dan 4
+  benar). Tidak ada em dash di markdown maupun PDF.
+- Commit f6f20a9, push ke main. Verifikasi: file ada di repo dan di GitHub
+  (PITCH-DECK.pdf 9.294 byte, 8 halaman).
+
 ## Verifikasi live potongan 4, 4 Des ~09:07 WITA (commit b41b70c)
 - Homepage live 200 dan ada teks "How it works", "Refresh data",
   anchor #tokenized.
