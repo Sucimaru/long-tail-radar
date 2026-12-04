@@ -30,7 +30,9 @@ function CoinRow({ c, extra }) {
       <td className="name">
         {c.image ? <img src={c.image} alt="" /> : null}
         <span>
-          {c.name} <small>{c.symbol}</small>
+          <a href={"/token/" + c.id}>
+            {c.name} <small>{c.symbol}</small>
+          </a>
           {extra}
         </span>
       </td>
@@ -202,7 +204,9 @@ export default function Home() {
                     <tr key={c.id}>
                       <td className="name">
                         <span>
-                          {c.name} <small>{c.symbol}</small>
+                          <a href={"/token/" + c.id}>
+                            {c.name} <small>{c.symbol}</small>
+                          </a>
                         </span>
                       </td>
                       <td>New on CoinGecko</td>
@@ -232,7 +236,9 @@ export default function Home() {
                         <td className="name">
                           {c.image ? <img src={c.image} alt="" /> : null}
                           <span>
-                            {c.name} <small>{c.symbol}</small>
+                            <a href={"/token/" + c.id}>
+                              {c.name} <small>{c.symbol}</small>
+                            </a>
                           </span>
                         </td>
                         <td>{c.marketCapRank != null ? "#" + c.marketCapRank : "-"}</td>
@@ -298,7 +304,9 @@ export default function Home() {
                       <td className="name">
                         {c.image ? <img src={c.image} alt="" /> : null}
                         <span>
-                          {c.name} <small>{c.symbol}</small>
+                          <a href={"/token/" + c.id}>
+                            {c.name} <small>{c.symbol}</small>
+                          </a>
                         </span>
                       </td>
                       <td>{fmtUsd(c.price)}</td>
