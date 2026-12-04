@@ -55,6 +55,37 @@ Konsep: ~/workspace/tools/superteam-earn/LONG-TAIL-ANALYTICS-CONCEPT-2026-12-02.
   freshSource list-diff, errors.listNew tercatat.
 - Push ke main (auto-deploy Vercel aktif); verifikasi live menyusul di bawah.
 
+## Verifikasi ulang listings 4 Des ~08:52 WITA (sebelum potongan 2)
+- /api/listings live dicek ulang: 200, fresh 20 coin, freshSource list-new,
+  trending 7 coin, errors kosong (fetchedAt 2026-12-04T00:45:59Z, data cache
+  dari verifikasi 08:45). Potongan listings dinyatakan selesai, lanjut ke
+  tokenized stocks dan RWA watch.
+
+## Fase 2, potongan 2: Tokenized stocks dan RWA watch (4 Des 2026)
+- API route baru /api/tokenized + fungsi getTokenizedWatch() di
+  lib/coingecko.js, mengikuti pola fase 1 dan listings (cache server side
+  10 menit, jeda antar call 1,1 detik, satu sumber gagal tidak mematikan
+  yang lain).
+- Sumber: /coins/markets dengan category=tokenized-stock dan
+  category=real-world-assets-rwa (id kategori diverifikasi dulu lewat
+  /coins/categories/list di public API). Masing-masing top 25 by market cap,
+  plus total market cap gabungan per kategori.
+- Section "Tokenized stocks & RWA watch" di halaman utama: 2 tab (Tokenized
+  stocks / Real world assets), tabel harga, market cap, volume 24h, 24h.
+- Verifikasi lokal 4 Des: npm run build sukses; /api/tokenized 200, stocks
+  25, rwa 25, errors kosong; stocks total mcap $1,63B (top NVIDIA bStocks,
+  NVIDIA xStock, Circle bStocks), rwa total mcap $61,8B (top Figure Heloc,
+  Chainlink, Stellar); homepage 200 dan ada teks "Tokenized stocks".
+- Commit 3dbc278, push ke main (auto-deploy Vercel aktif); verifikasi live
+  menyusul di bawah.
+
+## Verifikasi live potongan 2, 4 Des ~08:55 WITA (commit 3dbc278)
+- Homepage https://long-tail-radar-sucimaru.vercel.app 200 dan ada teks
+  "Tokenized stocks".
+- /api/tokenized 200: stocks 25, rwa 25, errors kosong,
+  fetchedAt 2026-12-04T00:53:07Z. Top stocks NVDAB, NVDAX, CRCLB;
+  top RWA FIGR_HELOC, LINK, XLM.
+
 ## Verifikasi live 4 Des 08:45 WITA (commit c38ceff)
 - Homepage https://long-tail-radar-sucimaru.vercel.app 200 dan ada teks "New listings".
 - /api/listings 200: fresh 20 coin, freshSource list-new, trending 7 coin,
